@@ -3,6 +3,7 @@ var router = express.Router();
 var firstImage = require('../modules/firstimage');
 var ChuDe = require('../models/chude');
 var BaiViet = require('../models/baiviet');
+const session = require('express-session');
 
 // GET: Trang chủ
 router.get('/', async (req, res) => {
@@ -73,6 +74,18 @@ router.get('/baiviet/chitiet/:id', async (req, res) => {
 		.populate("ChuDe")
 		.populate("TaiKhoan")
 		.exec();
+
+	var baiVietId = bv._id.toString();
+
+	if (!req.session.DaXem) {
+		req.session.DaXem = {};
+	}
+
+	if (!req.session.DaXem[baiVietId]) {
+		await BaiViet.findByIdAndUpdate(id, {LuotXem: bv.LuotXem + 1});
+
+		req.session.DaXem[baiVietId] = true;
+	}
 
 	const xnn = await BaiViet.find({KiemDuyet: 1})
 		.sort({LuotXem: -1})
