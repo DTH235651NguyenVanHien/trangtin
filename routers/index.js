@@ -24,7 +24,7 @@ router.get('/', async (req, res) => {
 		.exec()
 
 	res.render("index", {
-		title: "Trang chu",
+		title: "Trang chủ",
 		chuyenmuc: cm,
 		baiviet: bv,
 		xemnhieunhat: xnn,
@@ -55,7 +55,7 @@ router.get('/baiviet/chude/:id', async (req, res) => {
 		.exec();
 
 	res.render("baiviet_chude", {
-		title: "Bai viet cua chu de" + cd.TenChuDe,
+		title: "Bài viết của chủ đề " + cd.TenChuDe,
 		chuyenmuc: cm,
 		chude: cd,
 		baiviet: bv,
